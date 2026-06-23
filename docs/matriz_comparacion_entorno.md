@@ -2,13 +2,14 @@
 
 Completa esta tabla despues de terminar el artefacto.
 
-| Criterio | Pregunta guia | Valoracion 1 a 5 | Justificacion tecnica |
-|---|---|---:|---|
-| Funcionalidad | ¿El entorno permitio abrir el proyecto, editar codigo, ejecutar scripts, leer CSV y generar reportes? |  |  |
-| Compatibilidad | ¿Funciono con el equipo disponible, el sistema operativo y Python? |  |  |
-| Costo | ¿Se pudo trabajar con herramientas gratuitas o de bajo costo? |  |  |
-| Facilidad de uso | ¿Fue facil encontrar terminal, archivos, errores y resultados? |  |  |
-| Rendimiento | ¿El entorno pudo procesar miles de registros sin bloquearse? |  |  |
-| Depuracion | ¿Los mensajes de error ayudaron a corregir el programa? |  |  |
-| Organizacion | ¿La estructura de carpetas facilito comprender el proyecto? |  |  |
-| Recomendacion final | ¿Recomendarias este entorno para proyectos similares? |  |  |
+| Criterio            | Pregunta guia                                                                                         | Valoracion 1 a 5 | Justificacion tecnica                                                                                                                                                                  |
+| ------------------- | ----------------------------------------------------------------------------------------------------- | ---------------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Funcionalidad       | ¿El entorno permitio abrir el proyecto, editar codigo, ejecutar scripts, leer CSV y generar reportes? |                5 | Visual Studio Code permitio abrir el proyecto, editar archivos Python, ejecutar scripts desde la terminal, procesar archivos CSV y generar reportes en formato TXT sin inconvenientes. |
+| Compatibilidad      | ¿Funciono con el equipo disponible, el sistema operativo y Python?                                    |                5 | El proyecto funciono correctamente en Windows utilizando Python 3.14.0 sin requerir software adicional o dependencias externas complejas.                                              |
+| Costo               | ¿Se pudo trabajar con herramientas gratuitas o de bajo costo?                                         |                5 | Tanto Python como Visual Studio Code son herramientas gratuitas y de codigo abierto, por lo que no fue necesario realizar pagos para desarrollar la actividad.                         |
+| Facilidad de uso    | ¿Fue facil encontrar terminal, archivos, errores y resultados?                                        |                5 | La interfaz de VS Code facilita el acceso a los archivos del proyecto, la terminal integrada y los mensajes de error, permitiendo una correccion eficiente.                            |
+| Rendimiento         | ¿El entorno pudo procesar miles de registros sin bloquearse?                                          |                5 | El sistema proceso mas de 8.000 registros del archivo CSV de forma estable y sin presentar bloqueos o problemas de rendimiento.                                                        |
+| Depuracion          | ¿Los mensajes de error ayudaron a corregir el programa?                                               |                5 | Los errores mostrados en la terminal indicaron la ubicacion y causa de los problemas, facilitando la identificacion y correccion de cada fallo.                                        |
+| Organizacion        | ¿La estructura de carpetas facilito comprender el proyecto?                                           |                5 | La separacion entre datos, codigo, documentos, evidencias y resultados permitio mantener el proyecto organizado y facil de comprender.                                                 |
+| Recomendacion final | ¿Recomendarias este entorno para proyectos similares?                                                 |                5 | Si, porque ofrece herramientas completas para programacion, depuracion y manejo de datos, ademas de ser gratuito y ampliamente utilizado en el sector educativo y profesional.         |
+

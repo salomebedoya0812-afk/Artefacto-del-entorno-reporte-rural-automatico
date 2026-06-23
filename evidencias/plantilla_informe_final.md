@@ -6,13 +6,13 @@ Artefacto del entorno: reporte rural automatico.
 
 ## 2. Problema contextual
 
-Describe brevemente el problema que resuelve el proyecto.
+El proyecto permite analizar miles de registros de producción rural almacenados en archivos CSV. A partir de los datos se calcula la producción total por producto, los ingresos estimados, la finca con mayor ingreso y la cantidad de registros inválidos, generando un reporte automático para apoyar la toma de decisiones.
 
 ## 3. Entorno utilizado
 
-- IDE o editor:
-- Version de Python:
-- Sistema operativo:
+- IDE o editor: Visual Studio Code
+- Version de Python: 3.14.0
+- Sistema operativo: Windows
 
 ## 4. Comandos ejecutados
 
@@ -25,16 +25,19 @@ python src/03_pruebas_reporte.py
 
 ## 5. Resultado obtenido
 
-Describe que archivo se genero y que informacion contiene.
+Se generó el archivo output/reporte_rural.txt con el resumen de producción por producto, ingresos estimados, finca con mayor ingreso y cantidad de registros inválidos detectados.
 
 ## 6. Errores corregidos
 
-Resume los principales errores corregidos.
+Se corrigieron errores relacionados con rutas de archivos, variables inexistentes, validación de fechas, conversión numérica, acumulación de datos, generación del reporte y llamadas incorrectas a funciones.
 
 ## 7. Comparacion tecnica del entorno
 
-Incluye aqui la matriz de comparacion de funcionalidad, compatibilidad y costo.
+Criterio	Análisis
+Funcionalidad	VS Code permite editar código, ejecutar scripts, depurar errores y trabajar con archivos CSV.
+Compatibilidad	Python es multiplataforma y compatible con Windows, Linux y macOS.
+Costo	Tanto Python como VS Code son herramientas gratuitas y de código abierto.
 
 ## 8. Conclusion
 
-Explica si recomendarias este entorno para proyectos de analisis de datos rurales y por que.
+Recomiendo este entorno para proyectos de análisis de datos rurales porque es gratuito, fácil de usar, compatible con diferentes sistemas operativos y permite desarrollar soluciones completas para procesamiento y generación de reportes a partir de archivos CSV.

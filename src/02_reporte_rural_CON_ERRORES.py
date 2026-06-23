@@ -20,68 +20,52 @@ from pathlib import Path
 import csv
 from datetime import datetime
 
-# ==========================================================
-# BLOQUE 1: RUTAS DEL PROYECTO
-# Error intencional 1: revisa si el nombre del archivo CSV es correcto.
-# ==========================================================
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_FILE = BASE_DIR / "data" / "produccion.csv"
-OUTPUT_FILE = BASE_DIR / "outputs" / "reporte_rural.txt"
+DATA_FILE = BASE_DIR / "data" / "produccion_rural.csv"
+OUTPUT_FILE = BASE_DIR / "output" / "reporte_rural.txt"
 
-
-# ==========================================================
-# BLOQUE 2: LECTURA DEL CSV
-# Error intencional 2: revisa el nombre de la variable que se retorna.
-# ==========================================================
 def leer_csv(ruta_archivo):
     """Lee un archivo CSV y retorna una lista de diccionarios."""
     with ruta_archivo.open("r", encoding="utf-8", newline="") as archivo:
         lector = csv.DictReader(archivo)
         filas = list(lector)
-    return registros
+    return filas
 
-
-# ==========================================================
-# BLOQUE 3: CONVERSION NUMERICA
-# Error intencional 3: la funcion debe manejar valores vacios o textos invalidos.
-# ==========================================================
 def convertir_a_numero(valor):
-    """Convierte un valor a numero decimal."""
-    return float(valor)
+    try:
+        return float(valor)
+    except (ValueError, TypeError):
+        return None
 
-
-# ==========================================================
-# BLOQUE 4: VALIDACION DE FECHAS
-# Error intencional 4: el formato de fecha usado no coincide con el CSV.
-# ==========================================================
 def fecha_valida(texto_fecha):
     """Retorna True si la fecha es valida y False si no lo es."""
     try:
-        datetime.strptime(texto_fecha, "%d/%m/%Y")
+        datetime.strptime(texto_fecha, "%Y-%m-%d")
         return True
     except ValueError:
         return False
 
-
-# ==========================================================
-# BLOQUE 5: LIMPIEZA DE DATOS
-# Errores intencionales 5 y 6: revisa nombres de columnas y reglas de limpieza.
-# ==========================================================
 def limpiar_registros(registros):
-    """Separa registros validos e invalidos."""
     validos = []
     invalidos = []
 
     for registro in registros:
-        cantidad = convertir_a_numero(registro["cantida"])
+
+        cantidad = convertir_a_numero(registro["cantidad"])
         precio = convertir_a_numero(registro["precio_unitario"])
 
-        if cantidad < 0:
-            validos.append(registro)
+        if cantidad is None or precio is None:
+            invalidos.append(registro)
+
+        elif cantidad <= 0:
+            invalidos.append(registro)
+
         elif not fecha_valida(registro["fecha"]):
             invalidos.append(registro)
-        elif registro["finca"] == "":
+
+        elif registro["finca"].strip() == "":
             invalidos.append(registro)
+
         else:
             registro["cantidad"] = cantidad
             registro["precio_unitario"] = precio
@@ -89,11 +73,6 @@ def limpiar_registros(registros):
 
     return validos, invalidos
 
-
-# ==========================================================
-# BLOQUE 6: ANALISIS DE PRODUCTOS
-# Error intencional 7: revisa si se esta acumulando correctamente.
-# ==========================================================
 def analizar_por_producto(registros_validos):
     """Calcula total producido e ingreso estimado por producto."""
     resumen = {}
@@ -106,17 +85,12 @@ def analizar_por_producto(registros_validos):
         if producto not in resumen:
             resumen[producto] = {"cantidad_total": 0, "ingreso_total": 0, "registros": 0}
 
-        resumen[producto]["cantidad_total"] = cantidad
+        resumen[producto]["cantidad_total"] += cantidad
         resumen[producto]["ingreso_total"] += cantidad * precio
         resumen[producto]["registros"] += 1
 
     return resumen
 
-
-# ==========================================================
-# BLOQUE 7: FINCA CON MAYOR INGRESO
-# Error intencional 8: revisa el nombre de la variable usada en el return.
-# ==========================================================
 def calcular_finca_mayor_ingreso(registros_validos):
     """Identifica la finca con mayor ingreso estimado."""
     ingresos = {}
@@ -127,43 +101,42 @@ def calcular_finca_mayor_ingreso(registros_validos):
         ingresos[finca] = ingresos.get(finca, 0) + ingreso
 
     finca_mayor = max(ingresos, key=ingresos.get)
-    return finca_mas_alta, ingresos[finca_mayor]
+    return finca_mayor, ingresos[finca_mayor]
 
-
-# ==========================================================
-# BLOQUE 8: GENERACION DEL REPORTE
-# Error intencional 9: revisa si la carpeta de salida existe antes de escribir.
-# ==========================================================
 def generar_reporte(resumen, invalidos, finca_mayor, ingreso_mayor):
-    """Genera un archivo de reporte en texto plano."""
+
     lineas = []
+
     lineas.append("REPORTE RURAL AUTOMATICO")
     lineas.append("=" * 35)
     lineas.append("")
     lineas.append("Resumen por producto:")
 
     for producto, datos in resumen.items():
-        lineas.append(f"- {producto}: cantidad total = {datos['cantidad_total']:.2f}, ingreso estimado = ${datos['ingreso_total']:.2f}, registros = {datos['registros']}")
+        lineas.append(
+            f"- {producto}: cantidad total = {datos['cantidad_total']:.2f}, ingreso estimado = ${datos['ingreso_total']:.2f}, registros = {datos['registros']}"
+        )
 
     lineas.append("")
-    lineas.append(f"Finca con mayor ingreso estimado: {finca_mayor} (${ingreso_mayor:.2f})")
-    lineas.append(f"Registros invalidos detectados: {len(invalidos)}")
+    lineas.append(
+        f"Finca con mayor ingreso estimado: {finca_mayor} (${ingreso_mayor:.2f})"
+    )
+    lineas.append(
+        f"Registros invalidos detectados: {len(invalidos)}"
+    )
+
+    OUTPUT_FILE.parent.mkdir(exist_ok=True)
 
     with OUTPUT_FILE.open("w", encoding="utf-8") as archivo:
         archivo.write("\n".join(lineas))
 
     return OUTPUT_FILE
 
-
-# ==========================================================
-# BLOQUE 9: FUNCION PRINCIPAL
-# Error intencional 10: revisa el orden y los nombres de las funciones llamadas.
-# ==========================================================
 def main():
     print("Generando reporte rural...")
     registros = leer_csv(DATA_FILE)
     validos, invalidos = limpiar_registros(registros)
-    resumen = analizar_productos(validos)
+    resumen = analizar_por_producto(validos)
     finca_mayor, ingreso_mayor = calcular_finca_mayor_ingreso(validos)
     ruta_reporte = generar_reporte(resumen, invalidos, finca_mayor, ingreso_mayor)
 
